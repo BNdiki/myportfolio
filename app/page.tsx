@@ -50,16 +50,8 @@ const skillCategories = [
     skills: ['Python', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
   },
   {
-    name: 'Cloud & Infrastructure',
-    skills: ['AWS EC2', 'AWS S3', 'AWS IAM', 'AWS VPC', 'Least-Privilege Hardening'],
-  },
-  {
     name: 'Security Domains',
     skills: ['Threat Modeling', 'Vulnerability Assessment', 'Penetration Testing', 'Incident Response', 'Risk Assessment', 'SIEM Monitoring', 'Secure SDLC'],
-  },
-  {
-    name: 'Frameworks',
-    skills: ['NIST CSF', 'OWASP Top 10', 'CVE/CVSS', 'MITRE ATT&CK for ICS'],
   },
 ];
 
@@ -157,9 +149,9 @@ export default function Home() {
                 label="GitHub"
                 href="https://github.com/BNdiki"
               />
-              <ContactButton 
-                icon={MapPin} 
-                label="Available Worldwide"
+              <ContactButton
+                icon={MapPin}
+                label="Baltimore, MD"
               />
             </div>
             
@@ -182,10 +174,9 @@ export default function Home() {
               <div className="space-y-3">
                 <p style={{ color: '#0ff' }}>$ cat professional_summary.txt</p>
                 <p className="leading-relaxed">
-                  Cybersecurity and AI/ML Security researcher (M.S. Advanced Computing, Morgan State University, 2026) specializing in
-                  adversarial machine learning defense, federated learning security, and IoT intrusion detection systems.
-                  Seeking cybersecurity and AI/ML security roles where hands-on research in threat detection, ML-based vulnerability analysis,
-                  and federated learning defense translates directly into protecting enterprise infrastructure.
+                  Cybersecurity and AI/ML Security researcher with graduate-level experience in adversarial machine learning defense
+                  and federated learning security. Led design and implementation of a hybrid adaptive defense framework for
+                  federated-learning-based IoT intrusion detection, proving resilience against multiple adversarial attack classes.
                 </p>
                 <p className="mt-4" style={{ color: '#0ff' }}>$ echo $FOCUS_AREAS</p>
                 <p>
@@ -216,6 +207,51 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Training & Research Participation */}
+          <section>
+            <SectionTitle icon={Terminal} title="TRAINING_&_RESEARCH" />
+            <div className="space-y-6">
+              {[
+                {
+                  role: 'Pilot Participant — AI-Assisted Cybersecurity Research Study',
+                  org: 'Center for Equitable AI & Machine Learning Systems (CEAMLS)',
+                  location: 'Morgan State University',
+                  period: '2026',
+                  bullets: [
+                    'Selected as a pilot participant in a research study evaluating how AI assistance impacts cybersecurity task performance across vulnerability scanning, configuration audits, network penetration testing, IAM review, and data protection auditing.',
+                  ],
+                },
+                {
+                  role: 'Participant — CyberSTAR NSF CyberTraining',
+                  org: 'Secure Transportation and Reliable Autonomy Program',
+                  location: 'National Science Foundation / George Mason University',
+                  period: '2026',
+                  bullets: [
+                    'Completed intensive hands-on training in securing next-generation transportation and autonomous cyber-physical systems, covering secure architecture, cyber-physical vulnerabilities, threat modeling, and defensive strategies for resilient autonomy.',
+                  ],
+                },
+              ].map((item, i) => (
+                <TerminalBox key={i} title={`~/training/${item.role.toLowerCase().replace(/[\s—]+/g, '_').replace(/[^a-z0-9_]/g, '')}.log`}>
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap justify-between gap-2">
+                      <span style={{ color: '#0ff' }} className="font-mono font-bold">{item.role}</span>
+                      <span style={{ color: 'rgba(0,255,0,0.6)' }} className="font-mono text-xs">{item.period}</span>
+                    </div>
+                    <p style={{ color: 'rgba(0,255,0,0.7)' }} className="font-mono text-xs">{item.org} | {item.location}</p>
+                    <ul className="mt-3 space-y-2 list-none">
+                      {item.bullets.map((b, j) => (
+                        <li key={j} className="flex gap-2">
+                          <span style={{ color: '#0f0' }}>›</span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </TerminalBox>
+              ))}
+            </div>
+          </section>
+
           {/* Professional Experience */}
           <section>
             <SectionTitle icon={Briefcase} title="EXPERIENCE" />
@@ -240,6 +276,7 @@ export default function Home() {
                     'Deployed and hardened AWS cloud infrastructure (EC2, S3, IAM, VPC) for enterprise clients, implementing least-privilege IAM policies and security group rules that eliminated over-privileged access across 3 client environments.',
                     'Executed vulnerability assessments and network security audits across hybrid cloud deployments, documenting findings with CVE/CVSS severity scoring and delivering actionable remediation roadmaps.',
                     'Delivered structured security awareness training to 50+ end users, covering phishing identification, password hygiene, and secure data handling to reduce human-layer attack surface.',
+                    'Performed enterprise network infrastructure installations including rack assembly, copper/fiber termination, and RJ45 patch panel builds, followed by point-to-point bandwidth testing and performance validation for client sites.',
                   ],
                 },
                 {
