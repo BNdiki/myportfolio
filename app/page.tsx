@@ -71,7 +71,7 @@ const projects: Project[] = [
   {
     icon: 'shield',
     title: 'HADF: Hybrid Adaptive Defense Framework for Federated Learning IoT IDS',
-    subtitle: "Published Master's Thesis — Defended Spring 2026 | Morgan State University",
+    subtitle: "Master's Thesis, Morgan State University | Published at IEEE/ACIS ICIS 2026",
     tech: ['Python', 'TensorFlow', 'Federated Learning', 'MITRE ATT&CK for ICS', 'N-BaIoT Dataset', 'IoT Security'],
     details: [
       'Architected HADF: a multi-layered defense system for federated learning-based IDS targeting four adversarial attack classes — label flipping, backdoor injection, Byzantine, and Sybil attacks — within simulated IoT network environments.',
@@ -270,9 +270,9 @@ export default function Home() {
                 <li className="flex gap-2">
                   <span style={{ color: '#0f0' }}>›</span>
                   <span>
-                    <span style={{ color: '#0ff' }}>A Hybrid Adaptive Defense Framework Against Poisoning and Identity-Based Attacks in Federated Learning-Based IoT Intrusion Detection Systems.</span>{' '}
-                    Published master&apos;s thesis, Morgan State University, 2026.{' '}
-                    <a href="https://scholar.google.com/citations?user=qH4IQyoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#0ff' }}>View on Google Scholar</a>
+                    <span style={{ color: '#0ff' }}>HADF: A Hybrid Adaptive Defense Framework Against Poisoning and Identity-Based Attacks in Federated Learning-Based IoT Intrusion Detection Systems.</span>{' '}
+                    Brian Njenga and Amjad Ali. 2026 IEEE/ACIS 27th International Conference on Computer and Information Science (ICIS), pp. 83–90. IEEE.{' '}
+                    <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=qH4IQyoAAAAJ&amp;citation_for_view=qH4IQyoAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#0ff' }}>View on Google Scholar</a>
                   </span>
                 </li>
                 <li className="flex gap-2">
