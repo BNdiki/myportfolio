@@ -34,7 +34,7 @@ export default function TerminalBox({
           <span className="w-3 h-3 rounded-full bg-green-500 opacity-80"></span>
         </div>
         <span 
-          className="ml-4 font-mono text-sm tracking-wider"
+          className="ml-4 min-w-0 truncate font-mono text-sm tracking-wider"
           style={{ color: borderColor }}
         >
           {title}

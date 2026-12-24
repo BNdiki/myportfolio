@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Mail, Linkedin, Github, MapPin, Terminal, Briefcase, GraduationCap } from 'lucide-react';
+import { Mail, Linkedin, Github, MapPin, Terminal, Briefcase, GraduationCap, BookOpen } from 'lucide-react';
 import MatrixRain from '@/components/MatrixRain';
 import GlitchText from '@/components/GlitchText';
 import TerminalBox from '@/components/TerminalBox';
@@ -23,14 +23,60 @@ type Project = {
 
 const projects: Project[] = [
   {
+    icon: 'activity',
+    title: 'IEEE AESS Challenge 3: Federated Learning Resilient to Poisoning and Malicious Updates',
+    subtitle: 'DEPA Lab, CEAMLS | Morgan State University | 2026',
+    tech: ['Python', 'PyTorch', 'Federated Learning', 'LSTM', 'Krum', 'Trimmed Mean', 'Docker'],
+    details: [
+      'Built a temporal LSTM detector that uses packet timing to find waypoint-injection attacks on drones, which the original packet features could not detect.',
+      'Implemented weight-scaling and label-flipping attacks, then tested Krum, trimmed mean, and validation screening as defenses.',
+      'Developed a containerized live demo with HMAC-SHA256 command authentication, covering waypoint injection, GPS spoofing, and jamming.',
+    ],
+    metrics: [],
+  },
+  {
+    icon: 'lock',
+    title: 'LLM Security Sandbox',
+    subtitle: 'DEPA Lab, CEAMLS | Morgan State University | 2026',
+    tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'Docker', 'SQLite', 'Prompt Injection Testing'],
+    details: [
+      'Built a controlled environment for studying how an LLM interacts with a federated learning system and how attacks affect both.',
+      'The LLM can only propose actions. An independent policy layer validates each one before execution and records it in a tamper-evident audit trail.',
+      'Supports three modes: LLM as operator, as adversarial tester, and as the target of prompt injection.',
+    ],
+    metrics: [],
+  },
+  {
+    icon: 'activity',
+    title: 'Personalized Federated Learning for Anxiety-Change Detection',
+    subtitle: 'PhD Research, DEPA Lab, CEAMLS | In Progress',
+    tech: ['Python', 'PyTorch', 'FedAvg', 'FedRep', 'Wearable & Smartphone Data'],
+    details: [
+      'Studying whether personalized federated models detect weekly changes in anxiety symptoms better than one shared model, without pooling personal records.',
+      'Built the labeling, leakage-check, data-audit, and model pipeline and tested it on synthetic data.',
+    ],
+    metrics: [],
+  },
+  {
+    icon: 'shield',
+    title: 'Learning Insight: AI Feedback for Signals and Systems',
+    subtitle: 'Teaching Project | Morgan State University | In Progress',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'Claude API'],
+    details: [
+      'Developing a self-assessment platform that gives students formative AI feedback on their reasoning, not just their final answers.',
+      'Designed to show instructors class-level trends by topic, with invitation-only access and database-enforced roles.',
+    ],
+    metrics: [],
+  },
+  {
     icon: 'shield',
     title: 'HADF: Hybrid Adaptive Defense Framework for Federated Learning IoT IDS',
-    subtitle: "Master's Thesis — Defended Spring 2026 | Morgan State University",
+    subtitle: "Published Master's Thesis — Defended Spring 2026 | Morgan State University",
     tech: ['Python', 'TensorFlow', 'Federated Learning', 'MITRE ATT&CK for ICS', 'N-BaIoT Dataset', 'IoT Security'],
     details: [
       'Architected HADF: a multi-layered defense system for federated learning-based IDS targeting four adversarial attack classes — label flipping, backdoor injection, Byzantine, and Sybil attacks — within simulated IoT network environments.',
       'Engineered a multi-layered ML security architecture combining anomaly-based client scoring, Byzantine-robust gradient aggregation, and calibrated differential privacy, directly addressing critical research gaps in real-time poisoning detection under IoT resource constraints.',
-      'Designed, implemented, and defended the framework validating its effectiveness against all four adversarial attack classes across simulated IoT network environments.',
+      'Designed, implemented, and defended the framework, evaluating it against all four attack classes across simulated IoT network environments.',
     ],
     metrics: [],
   },
@@ -39,7 +85,7 @@ const projects: Project[] = [
 const skillCategories = [
   {
     name: 'AI/ML Security',
-    skills: ['Adversarial ML', 'Data Poisoning Defense', 'Federated Learning Security', 'Anomaly Detection', 'Byzantine-Fault Tolerance', 'Differential Privacy'],
+    skills: ['Adversarial ML', 'Data Poisoning Defense', 'Federated Learning Security', 'LLM Security', 'Prompt Injection Testing', 'Anomaly Detection', 'Byzantine-Fault Tolerance', 'Differential Privacy'],
   },
   {
     name: 'Security Tools',
@@ -47,7 +93,11 @@ const skillCategories = [
   },
   {
     name: 'ML & Data Stack',
-    skills: ['Python', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
+    skills: ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
+  },
+  {
+    name: 'Software & Cloud',
+    skills: ['FastAPI', 'React', 'TypeScript', 'Next.js', 'Docker', 'Supabase', 'SQLite', 'Git', 'AWS'],
   },
   {
     name: 'Security Domains',
@@ -115,7 +165,7 @@ export default function Home() {
                 className="font-mono text-sm md:text-base tracking-wider mb-2"
                 style={{ color: '#0ff' }}
               >
-                CYBERSECURITY RESEARCHER | AI/ML SECURITY SPECIALIST | M.S. ADVANCED COMPUTING
+                PHD STUDENT, SECURE EMBEDDED SYSTEMS | CYBERSECURITY &amp; AI/ML SECURITY RESEARCHER
               </p>
               <style>{`
                 @keyframes blink {
@@ -150,6 +200,11 @@ export default function Home() {
                 href="https://github.com/BNdiki"
               />
               <ContactButton
+                icon={GraduationCap}
+                label="Google Scholar"
+                href="https://scholar.google.com/citations?user=qH4IQyoAAAAJ&hl=en"
+              />
+              <ContactButton
                 icon={MapPin}
                 label="Baltimore, MD"
               />
@@ -174,9 +229,9 @@ export default function Home() {
               <div className="space-y-3">
                 <p style={{ color: '#0ff' }}>$ cat professional_summary.txt</p>
                 <p className="leading-relaxed">
-                  Cybersecurity and AI/ML Security researcher with graduate-level experience in adversarial machine learning defense
-                  and federated learning security. Led design and implementation of a hybrid adaptive defense framework for
-                  federated-learning-based IoT intrusion detection, proving resilience against multiple adversarial attack classes.
+                  PhD student in Secure Embedded Systems and graduate researcher in the DEPA Lab at CEAMLS, Morgan State University.
+                  I work on adversarial machine learning, federated learning security, and intrusion detection for IoT and avionics
+                  systems, and I teach as a graduate assistant for two undergraduate signals courses.
                 </p>
                 <p className="mt-4" style={{ color: '#0ff' }}>$ echo $FOCUS_AREAS</p>
                 <p>
@@ -187,10 +242,10 @@ export default function Home() {
                     Federated Learning Security
                   </span>
                   <span className="px-2 py-1 mr-2 rounded" style={{ background: 'rgba(0, 255, 0, 0.2)' }}>
-                    IoT IDS
+                    IoT &amp; Avionics IDS
                   </span>
                   <span className="px-2 py-1 rounded" style={{ background: 'rgba(0, 255, 0, 0.2)' }}>
-                    Vulnerability Assessment
+                    LLM Security
                   </span>
                 </p>
               </div>
@@ -205,6 +260,30 @@ export default function Home() {
                 <ProjectCard key={index} project={project} />
               ))}
             </div>
+          </section>
+
+          {/* Publications */}
+          <section>
+            <SectionTitle icon={BookOpen} title="PUBLICATIONS_&_TALKS" />
+            <TerminalBox title="~/research/publications.bib">
+              <ul className="space-y-4 list-none">
+                <li className="flex gap-2">
+                  <span style={{ color: '#0f0' }}>›</span>
+                  <span>
+                    <span style={{ color: '#0ff' }}>A Hybrid Adaptive Defense Framework Against Poisoning and Identity-Based Attacks in Federated Learning-Based IoT Intrusion Detection Systems.</span>{' '}
+                    Published master&apos;s thesis, Morgan State University, 2026.{' '}
+                    <a href="https://scholar.google.com/citations?user=qH4IQyoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#0ff' }}>View on Google Scholar</a>
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span style={{ color: '#0f0' }}>›</span>
+                  <span>
+                    <span style={{ color: '#0ff' }}>Detection-Capable Defense Against Data Poisoning in Federated IoT Intrusion Detection.</span>{' '}
+                    Abstract accepted for presentation, 2027 Emerging Researchers National (ERN) Conference in STEM.
+                  </span>
+                </li>
+              </ul>
+            </TerminalBox>
           </section>
 
           {/* Training & Research Participation */}
@@ -258,12 +337,33 @@ export default function Home() {
             <div className="space-y-6">
               {[
                 {
+                  role: 'Graduate Researcher',
+                  org: 'DEPA Lab, Center for Equitable AI & Machine Learning Systems (CEAMLS), Morgan State University',
+                  location: 'Baltimore, MD',
+                  period: 'Fall 2026 – Present',
+                  bullets: [
+                    'Research poisoning-resilient federated learning for drone and avionics networks under IEEE AESS Challenge 3.',
+                    'Built the LLM Security Sandbox, a controlled platform for studying LLM and federated learning attacks and defenses.',
+                    'Conducting PhD research on personalized federated learning for detecting changes in anxiety symptoms.',
+                  ],
+                },
+                {
+                  role: 'Graduate Teaching Assistant',
+                  org: 'Morgan State University',
+                  location: 'Baltimore, MD',
+                  period: 'Fall 2026 – Present',
+                  bullets: [
+                    'Support two undergraduate courses, EEGR 221 (Signals and Systems) and EEGR 322 (Discrete Signals), through class sessions and student office hours.',
+                    'Developing Learning Insight, a platform that gives students AI feedback on their reasoning.',
+                  ],
+                },
+                {
                   role: 'Graduate Assistant & Teaching Assistant',
                   org: 'Morgan State University — CS Dept. & Office of International Affairs',
                   location: 'Baltimore, MD',
                   period: 'Oct 2024 – May 2026',
                   bullets: [
-                    'Designed, implemented, and defended HADF — a hybrid adaptive defense framework for federated learning-based IoT IDS — validating its effectiveness against four adversarial attack classes across simulated IoT network environments using Python and TensorFlow.',
+                    'Designed, implemented, and defended HADF — a hybrid adaptive defense framework for federated learning-based IoT IDS — evaluated against four adversarial attack classes across simulated IoT network environments using Python and TensorFlow.',
                     'Engineered a multi-layered ML security architecture combining anomaly-based client scoring, Byzantine-robust gradient aggregation, and calibrated differential privacy, addressing critical research gaps in real-time poisoning detection under IoT resource constraints.',
                   ],
                 },
@@ -341,6 +441,11 @@ export default function Home() {
             <SectionTitle icon={GraduationCap} title="EDUCATION" />
             <TerminalBox title="~/education/morgan_state.log">
               <div className="space-y-3">
+                <div className="flex flex-wrap justify-between gap-2">
+                  <span style={{ color: '#0ff' }} className="font-mono font-bold">PhD, Secure Embedded Systems</span>
+                  <span style={{ color: 'rgba(0,255,0,0.6)' }} className="font-mono text-xs">Fall 2026 – Present</span>
+                </div>
+                <p style={{ color: 'rgba(0,255,0,0.7)' }} className="font-mono text-xs pb-4">Morgan State University | Baltimore, MD</p>
                 <div className="flex flex-wrap justify-between gap-2">
                   <span style={{ color: '#0ff' }} className="font-mono font-bold">M.S., Advanced Computing — Cybersecurity &amp; AI/ML Security</span>
                   <span style={{ color: 'rgba(0,255,0,0.6)' }} className="font-mono text-xs">Fall 2024 – Spring 2026</span>
